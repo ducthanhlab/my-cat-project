@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trái tim & Thanh Loading</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    background-image: url("sky.png"); /* Ảnh nền bầu trời */
+    background-size: cover;
+    background-position: center;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+.cloud {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-size: contain;
+    animation: moveCloud linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+  }
+
+  @keyframes moveCloud {
+    from { transform: translateX(-300px); }
+    to { transform: translateX(120vw); }
+  }
+
+  /* Hộp nhập tên */
+  .name-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    border: 4px solid hotpink;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 0 15px rgba(195, 6, 101, 0.867);
+    animation: fadeIn 1s ease-in-out;
+    z-index: 10;
+    backdrop-filter: blur(6px);
+    transition:
+      width 0.8s cubic-bezier(0.25, 1, 0.3, 1),
+      height 0.8s cubic-bezier(0.25, 1, 0.3, 1),
+      border-radius 0.8s ease,
+      padding 0.8s ease,
+      opacity 0.8s ease;
+  }
+
+  .name-box label {
+    font-weight: bold;
+    color: deeppink;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .name-box input {
+    border: 2px solid pink;
+    border-radius: 8px;
+    padding: 6px 10px;
+    outline: none;
+    font-size: 16px;
+  }
+
+  /* Trái tim */
+  .heart-icon {
+    width: 100px;
+    height: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .heart-icon:hover {
+    transform: scale(1.05);
+  }
+
+  .heart-outline {
+    fill: none;
+    stroke: hotpink;
+    stroke-width: 20;
+  }
+
+  #heart-full {
+    fill: hotpink;
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: center;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  input[type="checkbox"] { display: none; }
+
+  input[type="checkbox"]:checked + label #heart-full {
+    opacity: 1;
+    transform: scale(1);
+    animation: fillGrow 0.4s ease-out;
+  }
+
+  @keyframes fillGrow {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+    .heart-label {
+    position: absolute;
+    top: 50%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    color: deeppink;
+    font-weight: bold;
+    font-size: 22px;
+    pointer-events: none; /* không cản click vào tim */
+  }
+
+  /* Thanh loading */
+  .cat {
+    position: absolute;
+    height: 40px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    display: none;
+  }
+
+  .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: pink;
+    width: 0%;
+    border-radius: inherit;
+    transition: width 0.2s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="name-box" id="nameBox">
+  <label for="name">Nhập tên:</label>
+  <input type="text" id="name" placeholder="Tên của bạn...">
+  
+  <input type="checkbox" id="heartCheck">
+  <label for="heartCheck" aria-label="OK" style="position: relative;">
+    <svg class="heart-icon" viewBox="0 0 240 240">
+      <path class="heart-outline" d="M221.102 145.279C244.534 121.848 244.534 83.8579 
+        221.102 60.4264C197.671 36.995 159.681 36.9949 136.25 
+        60.4264L127.764 68.9116L119.279 60.4264C95.8477 
+        36.995 57.8578 36.995 34.4264 60.4264C10.9949 
+        83.8579 10.9949 121.848 34.4264 
+        145.279L48.539 159.392L122.107 232.96C122.498 
+        233.351 122.919 233.693 123.362 233.986C126.253 
+        235.894 130.111 235.73 132.835 233.492C133.037 
+        233.326 133.233 233.149 133.421 232.96L206.96 
+        159.421L221.102 145.279Z"/>
+      <path id="heart-full" d="M221.102 145.279C244.534 121.848 244.534 83.8579 
+        221.102 60.4264C197.671 36.995 159.681 36.9949 136.25 
+        60.4264L127.764 68.9116L119.279 60.4264C95.8477 
+        36.995 57.8578 36.995 34.4264 60.4264C10.9949 
+        83.8579 10.9949 121.848 34.4264 
+        145.279L48.539 159.392L122.107 232.96C122.498 
+        233.351 122.919 233.693 123.362 233.986C126.253 
+        235.894 130.111 235.73 132.835 233.492C133.037 
+        233.326 133.233 233.149 133.421 232.96L206.96 
+        159.421L221.102 145.279Z"/>
+    </svg>
+    <span class="heart-label">OK</span>
+  </label>
+  
+  <div class="progress" id="progress"></div>
+  <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHlodHQ0d3RnMGtpZXl2bTRpcmkzOHduYWFoNGNocHdudGxwaWRsYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7lsw8RenVcjCM/giphy.gif"
+       class="cat" id="cat">
+</div>
+
+<script>
+const cloudImages = ["cloud1.png", "cloud2.png", "cloud3.png","UFO.png","heart.png","star.png"];
+
+function createCloud(top, scale, left, speed) {
+  const cloud = document.createElement("div");
+  cloud.className = "cloud";
+  const img = cloudImages[Math.floor(Math.random() * cloudImages.length)];
+  cloud.style.backgroundImage = `url('${img}')`;
+  cloud.style.top = `${top}vh`;
+  cloud.style.left = `${left}vw`; // xuất hiện ngay ở vị trí này
+  cloud.style.width = `${200 * scale}px`;
+  cloud.style.height = `${120 * scale}px`;
+  cloud.style.animationDuration = `${speed}s`;
+  cloud.style.animationTimingFunction = "linear";
+  cloud.style.animationIterationCount = "infinite";
+
+  // Animation di chuyển từ vị trí hiện tại đến hết màn hình
+  cloud.style.animationName = "moveCloudStart";
+  document.body.appendChild(cloud);
+}
+
+// Tạo keyframes động để bắt đầu từ vị trí hiện tại
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes moveCloudStart {
+  from { transform: translateX(0); }
+  to { transform: translateX(120vw); }
+}`;
+document.head.appendChild(style);
+
+// Tạo 10 đám mây
+for (let i = 0; i < 15; i++) {
+  const top = Math.random() * 80;
+  const scale = 0.6 + Math.random();
+  const left = Math.random() * 50; // xuất hiện sẵn
+  const speed = 25 + Math.random() * 30;
+  createCloud(top, scale, left, speed);
+}
+
+
+const heartCheck = document.getElementById("heartCheck");
+const nameBox = document.getElementById("nameBox");
+const progress = document.getElementById("progress");
+const cat = document.getElementById("cat");
+const heartFull = document.getElementById("heart-full");
+
+heartCheck.addEventListener("change", () => {
+  if (heartCheck.checked) {
+    // Bắt đầu animation đầy tim
+    heartFull.style.opacity = 1;
+    heartFull.style.transform = "scale(1)";
+    heartFull.style.animation = "fillGrow 0.4s ease-out";
+
+    // Chờ animation trái tim hoàn tất rồi chuyển sang loading
+    setTimeout(() => {
+      // Biến khung nhập tên thành thanh loading
+      nameBox.style.width = "300px";
+      nameBox.style.height = "25px";
+      nameBox.style.borderRadius = "20px";
+      nameBox.style.padding = "0";
+      nameBox.style.justifyContent = "flex-start";
+      nameBox.querySelectorAll("label, input").forEach(el => el.style.display = "none");
+
+      // Hiển thị và chạy thanh loading
+      progress.style.width = "0%";
+      cat.style.display = "block";
+      let percent = 0;
+
+      const load = setInterval(() => {
+        if (percent <= 100) {
+          percent++;
+          progress.style.width = percent + "%";
+          cat.style.left = `calc(${percent}% - 40px)`;
+        } else {
+          clearInterval(load);
+        }
+      }, 100);
+    }, 500); // 500ms tương ứng với animation fillGrow
+  }
+});
+</script>
+
+</body>
+</html>
